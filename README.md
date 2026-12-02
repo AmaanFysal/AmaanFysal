@@ -21,16 +21,18 @@ What I care about is AI that holds up in production: answers that cite their sou
 
 The projects below are my own work. They share one domain, UK care homes and indoor air, because a fixed domain lets each project feed the next: the simulator produces data, the RAG system answers from real guidance, and the agents act on both.
 
-I also build products with real users. **Evntly** is my multi-tenant event calendar SaaS with a Claude-powered agent, live with a London venue group. I've also done contract work on **CIRQL**, a React Native app for event discovery and live streaming.
+I also build products with real users. **Evntly** is my multi-tenant event calendar SaaS: a Claude agent manages a venue's live calendar through tool calls, with org-scoped data, JWT auth and Stripe billing, running in production for a London venue group. On a contract for **CIRQL**, a location-based live streaming app, I moved the streaming stack to LiveKit with scoped tokens and built an AI moderation pipeline for live video and audio (vision models plus Whisper). Before that, at **Vantage Forward**, I built LLM agents and automations on Azure AI Foundry and Copilot Studio.
 
-Before tech I was a graphic designer. First Class BSc in Computing with AI, Northumbria University London.
+To understand the models I build on, I've trained a small transformer language model from scratch, and I've built ML pipelines on AWS with SageMaker, Lambda and Aurora.
+
+Before tech I was a graphic designer, and I still bring a creative eye and close attention to detail to everything I build. First Class BSc in Computing with AI, Northumbria University London.
 
 ## 🛠️ Tech Stack
 
 ### Languages
 
 <p>
-  <img src="https://skillicons.dev/icons?i=ts,py,js,html,css&theme=dark" alt="TypeScript, Python, JavaScript, HTML, CSS">
+  <img src="https://skillicons.dev/icons?i=ts,py,js&theme=dark" alt="TypeScript, Python, JavaScript">
 </p>
 
 ### Frameworks & Infrastructure
@@ -39,19 +41,28 @@ Before tech I was a graphic designer. First Class BSc in Computing with AI, Nort
   <img src="https://skillicons.dev/icons?i=nextjs,react,nodejs,fastapi,tailwind,postgres,aws,vercel,docker&theme=dark" alt="Next.js, React, Node.js, FastAPI, Tailwind, PostgreSQL, AWS, Vercel, Docker">
 </p>
 
+`React Native` · `Zustand` · `Fastify` · `SQLAlchemy` · `Supabase` · `Streamlit` · `LiveKit` · `Stripe` · `PixiJS`
+
 ### AI & Agents
 
-`Claude` · `LangGraph` · `RAG` · `pgvector` · `BM25 + dense hybrid search` · `Cross-encoder re-ranking` · `Playwright browser agents` · `LLM-as-judge evals`
+`Claude API` · `LangGraph` · `RAG` · `pgvector` · `BM25 + dense hybrid search` · `Cross-encoder re-ranking` · `Playwright browser agents` · `LLM-as-judge evals` · `Whisper` · `Transformers from scratch`
 
-### Cloud & Data
+### Machine Learning
 
-`AWS IoT Core` · `S3` · `Lambda` · `DynamoDB` · `SageMaker` · `Stripe` · `React Native`
+`scikit-learn` · `LightGBM` · `PyMC (Bayesian modelling)` · `pandas` · `NumPy`
+
+### Cloud
+
+**AWS:** `SageMaker` · `Lambda` · `Aurora PostgreSQL` · `S3` · `IoT Core`  
+**Azure:** `AI Foundry` · `Azure Functions` · `Copilot Studio`
 
 ### Tools
 
 <p>
   <img src="https://skillicons.dev/icons?i=git,github,vscode,pnpm,vite&theme=dark" alt="Git, GitHub, VS Code, pnpm, Vite">
 </p>
+
+`Claude Code (parallel agents with Conductor and git worktrees)` · `uv` · `Vitest` · `pytest`
 
 ## 📂 Featured Projects
 
