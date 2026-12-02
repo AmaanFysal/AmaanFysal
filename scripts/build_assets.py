@@ -60,12 +60,15 @@ def clock_face(cx: float, cy: float, r: float) -> str:
             f'x2="{cx + r2 * math.cos(a):.1f}" y2="{cy + r2 * math.sin(a):.1f}" stroke="{INK}" '
             f'stroke-width="{1 if i % 5 == 0 else 0.5}"/>'
         )
+    # Only the quarter hours get numerals; twelve would overlap at this size.
     for i, n in enumerate(numerals):
+        if i % 3:
+            continue
         a = math.radians(i * 30 - 90)
-        rr = r - 15
+        rr = r - 14
         out.append(
-            f'<text x="{cx + rr * math.cos(a):.1f}" y="{cy + rr * math.sin(a) + 2.6:.1f}" text-anchor="middle" '
-            f'font-family="{SERIF}" font-size="7" fill="{INK}">{n}</text>'
+            f'<text x="{cx + rr * math.cos(a):.1f}" y="{cy + rr * math.sin(a):.1f}" text-anchor="middle" '
+            f'dominant-baseline="central" font-family="{SERIF}" font-size="7.5" fill="{INK}">{n}</text>'
         )
     out.append(
         f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - r * 0.45}" stroke="{INK}" stroke-width="1.8">'
