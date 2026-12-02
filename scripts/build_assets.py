@@ -44,42 +44,6 @@ def chip(x: float, y: float, label: str, size: float = 9.5, pad: float = 8, h: f
     return svg, w
 
 
-def clock_face(cx: float, cy: float, r: float) -> str:
-    """A small engraved clock face with roman numerals, hands slowly turning."""
-    numerals = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI"]
-    out = [
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.4"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="{r - 4}" fill="none" stroke="{INK}" stroke-width="0.6"/>',
-    ]
-    for i in range(60):
-        a = math.radians(i * 6 - 90)
-        r1 = r - 4
-        r2 = r - (8 if i % 5 == 0 else 6)
-        out.append(
-            f'<line x1="{cx + r1 * math.cos(a):.1f}" y1="{cy + r1 * math.sin(a):.1f}" '
-            f'x2="{cx + r2 * math.cos(a):.1f}" y2="{cy + r2 * math.sin(a):.1f}" stroke="{INK}" '
-            f'stroke-width="{1 if i % 5 == 0 else 0.5}"/>'
-        )
-    # Only the quarter hours get numerals; twelve would overlap at this size.
-    for i, n in enumerate(numerals):
-        if i % 3:
-            continue
-        a = math.radians(i * 30 - 90)
-        rr = r - 14
-        out.append(
-            f'<text x="{cx + rr * math.cos(a):.1f}" y="{cy + rr * math.sin(a):.1f}" text-anchor="middle" '
-            f'dominant-baseline="central" font-family="{SERIF}" font-size="7.5" fill="{INK}">{n}</text>'
-        )
-    out.append(
-        f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - r * 0.45}" stroke="{INK}" stroke-width="1.8">'
-        f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="120s" repeatCount="indefinite"/></line>'
-        f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - r * 0.68}" stroke="{INK}" stroke-width="1">'
-        f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="10s" repeatCount="indefinite"/></line>'
-        f'<circle cx="{cx}" cy="{cy}" r="2" fill="{RUST}"/>'
-    )
-    return "".join(out)
-
-
 def notebook_marks(w: int, h: int) -> str:
     """Faint construction lines, like a da Vinci notebook page."""
     out = []
@@ -277,7 +241,6 @@ def card(c: dict) -> str:
 <g clip-path="url(#card)">
   <rect width="{W}" height="{H}" fill="url(#paper)"/>
   <g>{notebook_marks(W, ART)}</g>
-  {clock_face(410, 48, 30)}
   {c["icon"](W // 2, 98)}
   <line x1="18" y1="{ART}" x2="{W - 18}" y2="{ART}" stroke="{INK}" stroke-width="1"/>
   <line x1="18" y1="{ART + 3}" x2="{W - 18}" y2="{ART + 3}" stroke="{INK}" stroke-width="0.5"/>
