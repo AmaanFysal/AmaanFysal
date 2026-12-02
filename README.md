@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Amaan Fysal - AI Engineer - London" width="100%">
+  <img src="assets/hero.webp" alt="Amaan Fysal - AI Engineer - London" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Based_in-London-8b5cf6?style=flat-square&labelColor=2b1a48" alt="Based in London">
-  <img src="https://img.shields.io/badge/Focus-AI_Engineering-8b5cf6?style=flat-square&labelColor=2b1a48" alt="Focus: AI Engineering">
-  <img src="https://img.shields.io/badge/Mindset-Build_·_Measure_·_Ship-8b5cf6?style=flat-square&labelColor=2b1a48" alt="Mindset: Build, Measure, Ship">
+  <img src="https://img.shields.io/badge/Based_in-London-8a6a42?style=flat-square&labelColor=231b12" alt="Based in London">
+  <img src="https://img.shields.io/badge/Focus-AI_Engineering-8a6a42?style=flat-square&labelColor=231b12" alt="Focus: AI Engineering">
+  <img src="https://img.shields.io/badge/Mindset-Build_·_Measure_·_Ship-8a6a42?style=flat-square&labelColor=231b12" alt="Mindset: Build, Measure, Ship">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/amaanfy/"><img src="https://img.shields.io/badge/LinkedIn-Connect-8b5cf6?style=flat-square&logo=linkedin&logoColor=white&labelColor=2b1a48" alt="LinkedIn"></a>
-  <a href="https://github.com/AmaanFysal?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-8b5cf6?style=flat-square&logo=github&logoColor=white&labelColor=2b1a48" alt="GitHub repositories"></a>
+  <a href="https://www.linkedin.com/in/amaanfy/"><img src="https://img.shields.io/badge/LinkedIn-Connect-8a6a42?style=flat-square&logo=linkedin&logoColor=white&labelColor=231b12" alt="LinkedIn"></a>
+  <a href="https://github.com/AmaanFysal?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Repositories-8a6a42?style=flat-square&logo=github&logoColor=white&labelColor=231b12" alt="GitHub repositories"></a>
 </p>
 
 ## ✦ About Me
