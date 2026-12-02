@@ -67,25 +67,13 @@ Before tech I was a graphic designer, and I still bring a creative eye and close
 ## 📂 Featured Projects
 
 <p align="center">
-  <a href="https://github.com/AmaanFysal/virtual-care-home"><img src="assets/cards/virtual-care-home.svg" alt="Virtual Care Home" width="49%"></a>
   <a href="https://github.com/AmaanFysal/guide-search-rag"><img src="assets/cards/guide-search-rag.svg" alt="GuideSearch" width="49%"></a>
+  <a href="https://github.com/AmaanFysal/risk-crew-agents"><img src="assets/cards/risk-crew-agents.svg" alt="RiskCrew" width="49%"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/AmaanFysal/risk-crew-agents"><img src="assets/cards/risk-crew-agents.svg" alt="RiskCrew" width="49%"></a>
   <a href="https://github.com/AmaanFysal/care-scout-browseragent"><img src="assets/cards/care-scout-browseragent.svg" alt="CareScout" width="49%"></a>
+  <a href="https://github.com/AmaanFysal/virtual-care-home"><img src="assets/cards/virtual-care-home.svg" alt="Virtual Care Home" width="49%"></a>
 </p>
-
-<details>
-<summary><b>✦ Virtual Care Home</b> - features and technical highlights</summary>
-<br>
-
-- Six residents, ten staff and twenty-five visitors live through ordinary days on one care home wing.
-- Every movement, task, door, window, light and touch is logged with ground truth, every 5 seconds.
-- Seeded and replayable: run a year in minutes, then change one thing (short staffing, an outbreak, a cold snap).
-- Real hourly London weather; scenario director for falls, wandering and illness at realistic base rates.
-- Strict TypeScript, pixel-art live view. [Live demo](https://virtual-care-home.vercel.app/)
-
-</details>
 
 <details>
 <summary><b>✦ GuideSearch</b> - features and technical highlights</summary>
@@ -116,6 +104,18 @@ Before tech I was a graphic designer, and I still bring a creative eye and close
 - Takes a plain-English goal and drives the CQC "Find care services" site to search, filter and open profiles.
 - Returns structured JSON, graded against the CQC Syndication API, which the agent never uses.
 - Every run saved step by step with screenshots; Streamlit app for run, replay and eval.
+
+</details>
+
+<details>
+<summary><b>✦ Virtual Care Home</b> - features and technical highlights</summary>
+<br>
+
+- Six residents, ten staff and twenty-five visitors live through ordinary days on one care home wing.
+- Every movement, task, door, window, light and touch is logged with ground truth, every 5 seconds.
+- Seeded and replayable: run a year in minutes, then change one thing (short staffing, an outbreak, a cold snap).
+- Real hourly London weather; scenario director for falls, wandering and illness at realistic base rates.
+- Strict TypeScript, pixel-art live view. [Live demo](https://virtual-care-home.vercel.app/)
 
 </details>
 

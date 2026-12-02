@@ -196,7 +196,7 @@ def icon_browser(cx, cy):
 CARDS = [
     {
         "slug": "virtual-care-home",
-        "num": "I",
+        "num": "IIII",
         "title": "Virtual Care Home",
         "kind": "TypeScript · Simulation",
         "desc": [
@@ -208,7 +208,7 @@ CARDS = [
     },
     {
         "slug": "guide-search-rag",
-        "num": "II",
+        "num": "I",
         "title": "GuideSearch",
         "kind": "Python · Evaluated RAG",
         "desc": [
@@ -220,7 +220,7 @@ CARDS = [
     },
     {
         "slug": "risk-crew-agents",
-        "num": "III",
+        "num": "II",
         "title": "RiskCrew",
         "kind": "Python · Multi-agent",
         "desc": [
@@ -232,7 +232,7 @@ CARDS = [
     },
     {
         "slug": "care-scout-browseragent",
-        "num": "IIII",
+        "num": "III",
         "title": "CareScout",
         "kind": "Python · Browser agent",
         "desc": [
