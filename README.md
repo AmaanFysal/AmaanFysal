@@ -15,15 +15,15 @@
 
 ## ✦ About Me
 
-I'm **Amaan Fysal**, an AI engineer in **London**. I'm the AI and Technology Lead at **Sterilised Air Solutions**, a UK startup fitting air sterilisation units in care homes, where I'm building the AWS data platform and the AI layer on top of it.
+I'm **Amaan Fysal**, an AI engineer in **London**. I build retrieval systems, multi-agent pipelines and browser agents, and I measure every one of them. I'm currently AI and Technology Lead at **Sterilised Air Solutions**, building an IoT data platform on AWS and the AI layer on top of it.
 
-The projects pinned here are my own, built on public guidance and simulated data rather than company code. They all work on one question: what does it take to run AI reliably inside a care home? Simulations that produce labelled data, retrieval over official guidance, and agents that keep working when parts of them fail.
+What I care about is AI that holds up in production: answers that cite their sources, agents that recover when a step fails, and evaluations that run against something independent rather than the model grading itself.
 
-I care about measuring what I build. Each AI project ships with an evaluation: a 50-question golden set, fault-injection runs, or grading against an independent API.
+The projects below are my own work. They share one domain, UK care homes and indoor air, because a fixed domain lets each project feed the next: the simulator produces data, the RAG system answers from real guidance, and the agents act on both.
 
-I also build products with real users. **Evntly** is my multi-tenant event calendar SaaS with a Claude-powered agent, running live for a London venue group. I've also done contract work on **CIRQL**, a React Native app for location-based event discovery and live streaming.
+I also build products with real users. **Evntly** is my multi-tenant event calendar SaaS with a Claude-powered agent, live with a London venue group. I've also done contract work on **CIRQL**, a React Native app for event discovery and live streaming.
 
-I was a graphic designer before I moved into tech. First Class BSc in Computing with AI, Northumbria University London.
+Before tech I was a graphic designer. First Class BSc in Computing with AI, Northumbria University London.
 
 ## 🛠️ Tech Stack
 
