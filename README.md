@@ -15,17 +15,56 @@
 
 ## ✦ About Me
 
-I'm **Amaan Fysal**, an AI engineer in **London**. I build retrieval systems, multi-agent pipelines and browser agents, and I measure every one of them. I'm currently AI and Technology Lead at **Sterilised Air Solutions**, building an IoT data platform on AWS and the AI layer on top of it.
+I'm **Amaan Fysal**, an AI engineer in **London** who takes AI from idea to production. I've been the first technical hire at a startup, founded and run my own SaaS, and shipped AI features for clients, usually owning the whole stack from data and infrastructure to the model and the interface.
 
-What I care about is AI that holds up in production: answers that cite their sources, agents that recover when a step fails, and evaluations that run against something independent rather than the model grading itself.
-
-The projects below are my own work. They share one domain, UK care homes and indoor air, because a fixed domain lets each project feed the next: the simulator produces data, the RAG system answers from real guidance, and the agents act on both.
-
-I also build products with real users. **Evntly** is my multi-tenant event calendar SaaS: a Claude agent manages a venue's live calendar through tool calls, with org-scoped data, JWT auth and Stripe billing, running in production for a London venue group. On a contract for **CIRQL**, a location-based live streaming app, I moved the streaming stack to LiveKit with scoped tokens and built an AI moderation pipeline for live video and audio (vision models plus Whisper). Before that, at **Vantage Forward**, I built LLM agents and automations on Azure AI Foundry and Copilot Studio.
-
-To understand the models I build on, I've trained a small transformer language model from scratch, and I've built ML pipelines on AWS with SageMaker, Lambda and Aurora.
+I care about AI that holds up in real use: answers that cite their sources, agents that recover when a step fails, and evaluations that check the work against something independent.
 
 Before tech I was a graphic designer, and I still bring a creative eye and close attention to detail to everything I build. First Class BSc in Computing with AI, Northumbria University London.
+
+## 💼 Experience
+
+| Role | Company | When |
+| --- | --- | --- |
+| **AI and Technology Lead** | Sterilised Air Solutions | 2025 to present |
+| **Founder** | Evntly | 2026 to present |
+| **AI Engineer** (contract) | CIRQL | 2026 |
+| **AI Product Developer** | Vantage Forward (remote, Australia) | 2024 to 2025 |
+
+<details>
+<summary><b>✦ Sterilised Air Solutions</b> - AI and Technology Lead</summary>
+<br>
+
+- Leading **Air Intelligence**, a suite of six AI products on live air data, each tied to a business outcome for care homes: occupancy, agency staffing costs and regulatory reporting.
+- Designed the platform end to end: sensors, IoT ingestion, an S3 data lake, ML risk scoring and live dashboards, now being built on AWS.
+- Joined as AI consultant, then moved into the lead role. Also built and shipped the company website.
+
+</details>
+
+<details>
+<summary><b>✦ Evntly</b> - Founder</summary>
+<br>
+
+- Turned an internal venue tool into a multi-tenant SaaS with a Claude agent that runs a venue's live event calendar through tool calls.
+- Org-scoped multi-tenancy, JWT auth, role-based access and Stripe billing. In production with a London hospitality group.
+
+</details>
+
+<details>
+<summary><b>✦ CIRQL</b> - AI Engineer (contract)</summary>
+<br>
+
+- Replaced the app's streaming provider with a LiveKit stack using scoped access tokens, enabling local end-to-end testing and roughly 10x faster development and test cycles.
+- Built AI moderation for live video and audio using vision models and Whisper.
+
+</details>
+
+<details>
+<summary><b>✦ Vantage Forward</b> - AI Product Developer</summary>
+<br>
+
+- Built LLM agents and integrations on Azure AI Foundry, Copilot Studio and Azure Functions to automate internal workflows.
+
+</details>
 
 ## 🛠️ Tech Stack
 
@@ -64,7 +103,9 @@ Before tech I was a graphic designer, and I still bring a creative eye and close
 
 `Claude Code (parallel agents with Conductor and git worktrees)` · `uv` · `Vitest` · `pytest`
 
-## 📂 Featured Projects
+## 📂 Side Projects
+
+Built in my own time on public data and simulations, each with its own evaluation. I also trained a small transformer language model from scratch to understand the models I build on.
 
 <p align="center">
   <a href="https://github.com/AmaanFysal/guide-search-rag"><img src="assets/cards/guide-search-rag.svg" alt="GuideSearch" width="49%"></a>
