@@ -5,7 +5,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Based_in-London-8a6a42?style=flat-square&labelColor=231b12" alt="Based in London">
   <img src="https://img.shields.io/badge/Focus-AI_Engineering-8a6a42?style=flat-square&labelColor=231b12" alt="Focus: AI Engineering">
-  <img src="https://img.shields.io/badge/Mindset-Build_·_Measure_·_Ship-8a6a42?style=flat-square&labelColor=231b12" alt="Mindset: Build, Measure, Ship">
+  <img src="https://img.shields.io/badge/Now-AI_%26_Technology_Lead-8a6a42?style=flat-square&labelColor=231b12" alt="Now: AI and Technology Lead">
 </p>
 
 <p align="center">
@@ -15,11 +15,15 @@
 
 ## ✦ About Me
 
-I'm **Amaan Fysal**, an engineer in **London** building **AI systems for UK care homes**: simulations that produce labelled data, sensor models, retrieval over official guidance, and agents that keep working when parts of them fail.
+I'm **Amaan Fysal**, an AI engineer in **London**. I'm the AI and Technology Lead at **Sterilised Air Solutions**, a UK startup fitting air sterilisation units in care homes, where I'm building the AWS data platform and the AI layer on top of it.
 
-I care about measuring what I build. Each project ships with an evaluation: golden question sets, answer keys from simulated ground truth, or grading against an independent API.
+The projects pinned here are my own, built on public guidance and simulated data rather than company code. They all work on one question: what does it take to run AI reliably inside a care home? Simulations that produce labelled data, retrieval over official guidance, and agents that keep working when parts of them fail.
 
-Alongside the AI work I build full-stack web products with **Next.js** and **TypeScript**, deployed on **Vercel**.
+I care about measuring what I build. Each AI project ships with an evaluation: a 50-question golden set, fault-injection runs, or grading against an independent API.
+
+I also build products with real users. **Evntly** is my multi-tenant event calendar SaaS with a Claude-powered agent, running live for a London venue group. I've also done contract work on **CIRQL**, a React Native app for location-based event discovery and live streaming.
+
+I was a graphic designer before I moved into tech. First Class BSc in Computing with AI, Northumbria University London.
 
 ## 🛠️ Tech Stack
 
@@ -32,12 +36,16 @@ Alongside the AI work I build full-stack web products with **Next.js** and **Typ
 ### Frameworks & Infrastructure
 
 <p>
-  <img src="https://skillicons.dev/icons?i=nextjs,react,nodejs,fastapi,tailwind,postgres,vercel,docker&theme=dark" alt="Next.js, React, Node.js, FastAPI, Tailwind, PostgreSQL, Vercel, Docker">
+  <img src="https://skillicons.dev/icons?i=nextjs,react,nodejs,fastapi,tailwind,postgres,aws,vercel,docker&theme=dark" alt="Next.js, React, Node.js, FastAPI, Tailwind, PostgreSQL, AWS, Vercel, Docker">
 </p>
 
 ### AI & Agents
 
 `Claude` · `LangGraph` · `RAG` · `pgvector` · `BM25 + dense hybrid search` · `Cross-encoder re-ranking` · `Playwright browser agents` · `LLM-as-judge evals`
+
+### Cloud & Data
+
+`AWS IoT Core` · `S3` · `Lambda` · `DynamoDB` · `SageMaker` · `Stripe` · `React Native`
 
 ### Tools
 
@@ -107,6 +115,6 @@ Alongside the AI work I build full-stack web products with **Next.js** and **Typ
 | [virtual-kaiterra-sensor](https://github.com/AmaanFysal/virtual-kaiterra-sensor) | Deterministic virtual air quality monitor with realistic bias, drift, noise and dropouts, plus a Kaiterra-compatible API |
 | [rag-core-api](https://github.com/AmaanFysal/rag-core-api) | Multi-tenant RAG API with FastAPI, PostgreSQL + pgvector, auth and rate limiting |
 
-## 🔭 Currently Exploring
+## 🔭 Currently Working On
 
-`Agent evaluation` · `Browser agents` · `Sensor simulation` · `Indoor air quality modelling` · `Fault-tolerant agent pipelines`
+`IoT data pipelines on AWS` · `Indoor air quality modelling` · `AWS ML Engineer Associate` · `Agent evaluation`
