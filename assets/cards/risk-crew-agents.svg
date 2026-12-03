@@ -19,8 +19,6 @@
 </g>
 <rect x="1" y="1" width="458" height="358" rx="6" fill="none" stroke="#231b12" stroke-width="1.5"/>
 <rect x="7" y="7" width="446" height="346" rx="3" fill="none" stroke="#8a6a42" stroke-width="0.7"/>
-<rect x="18" y="18" width="70.8" height="20" fill="#f4ead3" stroke="#231b12"/>
-<text x="53.4" y="32" text-anchor="middle" font-family="Didot,'Bodoni 72','Baskerville','Libre Baskerville',Georgia,'Times New Roman',serif" font-size="11" fill="#231b12" letter-spacing="1.5">PLATE II</text>
 
 <text x="24" y="212" font-family="Didot,'Bodoni 72','Baskerville','Libre Baskerville',Georgia,'Times New Roman',serif" font-size="24" font-weight="700" fill="#231b12">RiskCrew</text>
 <text x="24" y="232" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" font-size="10" font-weight="600" fill="#9c3d22" letter-spacing="1.4">PYTHON · MULTI-AGENT</text>

@@ -71,23 +71,6 @@ def g_ink(body: str) -> str:
     )
 
 
-def icon_house(cx, cy):
-    hatch = "".join(
-        f'<line x1="{cx - 50 + i * 6}" y1="{cy - 4}" x2="{cx - 56 + i * 6}" y2="{cy + 2}" stroke-width="0.7"/>'
-        for i in range(1, 18)
-    )
-    return g_ink(
-        f'<rect x="{cx - 54}" y="{cy - 6}" width="108" height="58" fill="{PAPER_TOP}"/>'
-        f'<polygon points="{cx - 66},{cy - 4} {cx},{cy - 48} {cx + 66},{cy - 4}" fill="{PAPER_TOP}"/>'
-        f'{hatch}'
-        f'<rect x="{cx - 40}" y="{cy + 8}" width="16" height="14"/><line x1="{cx - 32}" y1="{cy + 8}" x2="{cx - 32}" y2="{cy + 22}" stroke-width="1"/>'
-        f'<rect x="{cx + 24}" y="{cy + 8}" width="16" height="14"/><line x1="{cx + 32}" y1="{cy + 8}" x2="{cx + 32}" y2="{cy + 22}" stroke-width="1"/>'
-        f'<rect x="{cx - 9}" y="{cy + 26}" width="18" height="26"/>'
-        f'<circle cx="{cx}" cy="{cy - 24}" r="7"/>'
-        f'<rect x="{cx + 34}" y="{cy - 46}" width="10" height="22" fill="{PAPER_TOP}"/>'
-        f'<circle cx="{cx + 5}" cy="{cy + 40}" r="1.2" fill="{INK}"/>'
-    ) + f'<rect x="{cx - 8}" y="{cy + 10}" width="16" height="10" fill="{RUST}" opacity="0.85"><animate attributeName="opacity" values="0.85;0.2;0.85" dur="5s" repeatCount="indefinite"/></rect>'
-
 
 def icon_doc_search(cx, cy):
     lines = "".join(
@@ -160,22 +143,45 @@ def icon_browser(cx, cy):
     )
 
 
+def icon_fan(cx, cy):
+    """Forecast fan chart: observed line, then widening quantile bands."""
+    x0, y0 = cx - 80, cy + 44  # axis origin
+    obs = [(x0 + 6 + i * 12, cy + y) for i, y in enumerate([30, 28, 24, 26, 18, 10, 2, -8])]
+    px, py = obs[-1]
+    steps = [(px + 16 * k, py - 4 * k) for k in range(1, 5)]
+    w90 = [6, 12, 18, 24]
+    w50 = [3, 6, 9, 12]
+
+    def band(ws):
+        up = " ".join(f"{x},{y - w}" for (x, y), w in zip(steps, ws))
+        lo = " ".join(f"{x},{y + w}" for (x, y), w in reversed(list(zip(steps, ws))))
+        return f"{px},{py} {up} {lo}"
+
+    line = " ".join(f"{x},{y}" for x, y in obs)
+    med = " ".join(f"{x},{y}" for x, y in [(px, py)] + steps)
+    ticks = "".join(
+        f'<line x1="{x0 + 6 + i * 12}" y1="{y0}" x2="{x0 + 6 + i * 12}" y2="{y0 + 4}" stroke-width="1"/>'
+        for i in range(14)
+    )
+    return (
+        f'<rect x="{x0}" y="{cy - 50}" width="160" height="94" fill="{PAPER_TOP}"/>'
+        f'<polygon points="{band(w90)}" fill="{SEPIA_SOFT}" opacity="0.45"/>'
+        f'<polygon points="{band(w50)}" fill="{SEPIA}" opacity="0.55"/>'
+        + g_ink(
+            f'<path d="M{x0} {cy - 50} V{y0} H{x0 + 160}"/>'
+            f'{ticks}'
+            f'<line x1="{px}" y1="{cy - 50}" x2="{px}" y2="{y0}" stroke-width="1" stroke-dasharray="3 3"/>'
+            f'<polyline points="{line}"/>'
+        )
+        + f'<polyline points="{med}" fill="none" stroke="{RUST}" stroke-width="2" stroke-dasharray="4 3"/>'
+        + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="{INK}"/>' for x, y in obs)
+        + f'<circle r="3.5" fill="{RUST}"><animateMotion dur="4s" repeatCount="indefinite" path="M{med.replace(" ", " L")}"/></circle>'
+    )
+
+
 CARDS = [
     {
-        "slug": "virtual-care-home",
-        "num": "IIII",
-        "title": "Virtual Care Home",
-        "kind": "TypeScript · Simulation",
-        "desc": [
-            "A simulated UK care home that generates",
-            "fully labelled activity data for ML models.",
-        ],
-        "tags": ["TypeScript", "Seeded sim", "Pixel art"],
-        "icon": icon_house,
-    },
-    {
         "slug": "guide-search-rag",
-        "num": "I",
         "title": "GuideSearch",
         "kind": "Python · Evaluated RAG",
         "desc": [
@@ -187,7 +193,6 @@ CARDS = [
     },
     {
         "slug": "risk-crew-agents",
-        "num": "II",
         "title": "RiskCrew",
         "kind": "Python · Multi-agent",
         "desc": [
@@ -199,7 +204,6 @@ CARDS = [
     },
     {
         "slug": "care-scout-browseragent",
-        "num": "III",
         "title": "CareScout",
         "kind": "Python · Browser agent",
         "desc": [
@@ -208,6 +212,17 @@ CARDS = [
         ],
         "tags": ["Playwright", "Claude", "Eval harness"],
         "icon": icon_browser,
+    },
+    {
+        "slug": "england-flucast",
+        "title": "FluCast",
+        "kind": "Python · Forecasting",
+        "desc": [
+            "Weekly flu admission forecasts for England,",
+            "scored in public against UKHSA data.",
+        ],
+        "tags": ["LightGBM", "Quantiles", "Weekly CI"],
+        "icon": icon_fan,
     },
 ]
 
@@ -224,8 +239,6 @@ def card(c: dict) -> str:
         f'<text x="24" y="{254 + i * 18}" font-family="{SERIF}" font-size="14" fill="{MUTED}">{escape(line)}</text>'
         for i, line in enumerate(c["desc"])
     )
-    plate = f"PLATE {c['num']}"
-    plate_w = len(plate) * 6.6 + 18
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Project: {escape(c["title"])}">
 <title>{escape(c["title"])}</title>
@@ -248,8 +261,6 @@ def card(c: dict) -> str:
 </g>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6" fill="none" stroke="{INK}" stroke-width="1.5"/>
 <rect x="7" y="7" width="{W - 14}" height="{H - 14}" rx="3" fill="none" stroke="{SEPIA}" stroke-width="0.7"/>
-<rect x="18" y="18" width="{plate_w:.1f}" height="20" fill="{PAPER_TOP}" stroke="{INK}"/>
-<text x="{18 + plate_w / 2:.1f}" y="32" text-anchor="middle" font-family="{SERIF}" font-size="11" fill="{INK}" letter-spacing="1.5">{plate}</text>
 
 <text x="24" y="212" font-family="{SERIF}" font-size="24" font-weight="700" fill="{INK}">{escape(c["title"])}</text>
 <text x="24" y="232" font-family="{MONO}" font-size="10" font-weight="600" fill="{RUST}" letter-spacing="1.4">{escape(c["kind"].upper())}</text>

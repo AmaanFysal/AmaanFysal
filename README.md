@@ -66,6 +66,28 @@ Before tech I was a graphic designer, and I still bring a creative eye and close
 
 </details>
 
+## 📄 Papers
+
+Preprints on Zenodo. Each one covers the design and evaluation of a side project, with the code public on GitHub.
+
+**[RiskCrew: A Fault-Tolerant Multi-Agent Pipeline for Indoor Air Quality Reporting in Care Homes](https://doi.org/10.5281/zenodo.24784942)**  
+Amaan Fysal · Preprint, December 2026  
+<a href="https://doi.org/10.5281/zenodo.24784942"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24784942-8a6a42?style=flat-square&labelColor=231b12" alt="DOI 10.5281/zenodo.24784942"></a>
+<a href="https://github.com/AmaanFysal/risk-crew-agents"><img src="https://img.shields.io/badge/Code-risk--crew--agents-8a6a42?style=flat-square&logo=github&logoColor=white&labelColor=231b12" alt="Code: risk-crew-agents"></a>  
+A LangGraph pipeline that still delivers a weekly air quality report when services time out, fail or return unsupported figures.
+
+**[CareScout: A Goal-Driven Browser Agent for Finding Rated Care Homes on the CQC Register](https://doi.org/10.5281/zenodo.24784894)**  
+Amaan Fysal · Preprint, December 2026  
+<a href="https://doi.org/10.5281/zenodo.24784894"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24784894-8a6a42?style=flat-square&labelColor=231b12" alt="DOI 10.5281/zenodo.24784894"></a>
+<a href="https://github.com/AmaanFysal/care-scout-browseragent"><img src="https://img.shields.io/badge/Code-care--scout--browseragent-8a6a42?style=flat-square&logo=github&logoColor=white&labelColor=231b12" alt="Code: care-scout-browseragent"></a>  
+A browser agent that turns one plain-English request into a searched, filtered and verified list of rated care homes.
+
+**[FluCast: Weekly Probabilistic Forecasts of Influenza Hospital Admissions in England, Scored Against First-Published Data](https://doi.org/10.5281/zenodo.24784293)**  
+Amaan Fysal · Preprint, December 2026  
+<a href="https://doi.org/10.5281/zenodo.24784293"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24784293-8a6a42?style=flat-square&labelColor=231b12" alt="DOI 10.5281/zenodo.24784293"></a>
+<a href="https://github.com/AmaanFysal/england-flucast"><img src="https://img.shields.io/badge/Code-england--flucast-8a6a42?style=flat-square&logo=github&logoColor=white&labelColor=231b12" alt="Code: england-flucast"></a>  
+An open pipeline that forecasts UKHSA flu admissions four weeks ahead and scores each forecast against the data as first published.
+
 ## 🛠️ Tech Stack
 
 ### Languages
@@ -105,7 +127,7 @@ Before tech I was a graphic designer, and I still bring a creative eye and close
 
 ## 📂 Side Projects
 
-Built in my own time on public data and simulations, each with its own evaluation. I also trained a small transformer language model from scratch to understand the models I build on.
+Built in my own time on public data and simulations, each with its own evaluation. Three are written up as [papers](#-papers). I also trained a small transformer language model from scratch to understand the models I build on.
 
 <p align="center">
   <a href="https://github.com/AmaanFysal/guide-search-rag"><img src="assets/cards/guide-search-rag.svg" alt="GuideSearch" width="49%"></a>
@@ -113,7 +135,7 @@ Built in my own time on public data and simulations, each with its own evaluatio
 </p>
 <p align="center">
   <a href="https://github.com/AmaanFysal/care-scout-browseragent"><img src="assets/cards/care-scout-browseragent.svg" alt="CareScout" width="49%"></a>
-  <a href="https://github.com/AmaanFysal/virtual-care-home"><img src="assets/cards/virtual-care-home.svg" alt="Virtual Care Home" width="49%"></a>
+  <a href="https://github.com/AmaanFysal/england-flucast"><img src="assets/cards/england-flucast.svg" alt="FluCast" width="49%"></a>
 </p>
 
 <details>
@@ -149,14 +171,14 @@ Built in my own time on public data and simulations, each with its own evaluatio
 </details>
 
 <details>
-<summary><b>✦ Virtual Care Home</b> - features and technical highlights</summary>
+<summary><b>✦ FluCast</b> - features and technical highlights</summary>
 <br>
 
-- Six residents, ten staff and twenty-five visitors live through ordinary days on one care home wing.
-- Every movement, task, door, window, light and touch is logged with ground truth, every 5 seconds.
-- Seeded and replayable: run a year in minutes, then change one thing (short staffing, an outbreak, a cold snap).
-- Real hourly London weather; scenario director for falls, wandering and illness at realistic base rates.
-- Strict TypeScript, pixel-art live view. [Live demo](https://virtual-care-home.vercel.app/)
+- Forecasts the weekly UKHSA flu admission rate 1 to 4 weeks ahead for England by age band and all 9 regions, as 9 quantiles.
+- Saves every Thursday release unchanged, because the API overwrites revised weeks and keeps no history.
+- Scores live forecasts twice, against first-published and revised values, with WIS and interval coverage.
+- Three-season backtest: LightGBM scores 19% lower WIS than the naive baseline at 1 week ahead and 54% lower at 4 weeks (on revised data).
+- Runs weekly on GitHub Actions with data checks that fail the job on duplicates, gaps or stale data.
 
 </details>
 
