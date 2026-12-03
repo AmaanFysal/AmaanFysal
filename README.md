@@ -187,7 +187,6 @@ Built in my own time on public data and simulations, each with its own evaluatio
 | Project | What it is |
 | --- | --- |
 | [virtual-kaiterra-sensor](https://github.com/AmaanFysal/virtual-kaiterra-sensor) | Deterministic virtual air quality monitor with realistic bias, drift, noise and dropouts, plus a Kaiterra-compatible API |
-| [rag-core-api](https://github.com/AmaanFysal/rag-core-api) | Multi-tenant RAG API with FastAPI, PostgreSQL + pgvector, auth and rate limiting |
 
 ## 🔭 Currently Working On
 
